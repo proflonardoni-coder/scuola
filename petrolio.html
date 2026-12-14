@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missione Petrolio</title>
+<meta name="claude:search" content="Gioco didattico per la scuola media sul petrolio. Missione in 7 tappe in cui gli studenti ricostruiscono quello che hanno ricercato: origine del petrolio, torre di frazionamento, prodotti secondari, storia del barile, prezzo del Brent, paesi produttori e incidenti di petroliere. Quiz, ordinamenti e abbinamenti, tabella delle petroliere da compilare, salvataggio automatico dei progressi per più lezioni con profili e codice di salvataggio. Modalità docente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#e8eef0;--card:#fafcfc;--ink:#13202a;--mu:#4c5b66;--line:#bccad1;--acc:#c46a00;--accbg:#fde7c2;--teal:#0d6f80;--tbg:#cdeaf0;--ok:#17743f;--okbg:#d3f0de;--bad:#b3362a;--badbg:#f8d9d4;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e161c;--card:#16222a;--ink:#e6eef2;--mu:#9fb0ba;--line:#2e404b;--acc:#f0a53a;--accbg:#43310f;--teal:#4cc0d4;--tbg:#133942;--ok:#4cc380;--okbg:#14382a;--bad:#ef7a6c;--badbg:#44201b;--on:#10171c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e161c;--card:#16222a;--ink:#e6eef2;--mu:#9fb0ba;--line:#2e404b;--acc:#f0a53a;--accbg:#43310f;--teal:#4cc0d4;--tbg:#133942;--ok:#4cc380;--okbg:#14382a;--bad:#ef7a6c;--badbg:#44201b;--on:#10171c}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:18px clamp(14px,3vw,32px) 60px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.hd h1{font-size:clamp(28px,5vw,40px);font-weight:800}.hd small{display:block;color:var(--mu);font:400 15px "Atkinson Hyperlegible",sans-serif}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700}
+.mini{background:none;border:2px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}.mini.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;min-height:84px}
+.tile .n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--on);display:grid;place-items:center;font:800 20px "Bricolage Grotesque",sans-serif}
+.tile b{display:block;line-height:1.2}.tile small{color:var(--mu)}
+.tile.done{border-color:var(--ok);background:var(--okbg)}.tile.done .n{background:var(--ok)}
+.tile.lock{opacity:.5;cursor:not-allowed}.tile.lock .n{background:var(--mu)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.mission{background:var(--accbg);border-left:6px solid var(--acc);border-radius:10px;padding:12px 14px}
+.mission small{font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+h2{font-size:clamp(24px,4vw,32px);font-weight:800;margin-bottom:10px}
+.qq{font-weight:700;margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.b{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:9px 14px;text-align:left}
+.b:hover:not(:disabled){border-color:var(--teal)}.b.sel{border-color:var(--teal);background:var(--tbg)}
+.b.good{border-color:var(--ok);background:var(--okbg)}.b.no{border-color:var(--bad);background:var(--badbg)}
+.b:disabled{cursor:default}
+ol.o{margin:0 0 12px;padding-left:26px}ol.o li{margin:4px 0;padding:6px 10px;background:var(--okbg);border-radius:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols>div{display:flex;flex-direction:column;gap:8px}
+.ex{margin-top:12px;padding:10px 12px;background:var(--tbg);border-radius:10px}
+.go{background:var(--teal);color:var(--on);border:0;border-radius:10px;padding:10px 18px;font-weight:700;margin-top:12px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:210px;margin:6px 0}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;background:none;border:0;padding:0}
+.bar i{display:block;width:100%;background:var(--teal);border-radius:6px 6px 0 0;transition:height .2s}.bar span{font-size:12px}
+.bar.good i{background:var(--ok)}.bar.no i{background:var(--bad)}
+.stars{font-size:22px;letter-spacing:2px}
+.note{background:var(--okbg);border-radius:10px;padding:10px 12px;margin:8px 0}
+.ship{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.ship video{width:100%;max-height:220px;margin:8px 0;background:#000;border-radius:8px}
+textarea{width:100%;min-height:60px;font:inherit;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.pf{max-width:460px;margin:30px auto}.pf input[type=text],.pf input[type=password]{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:8px 0}.bar2{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--ok)}.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.grid5 label{font-size:13px;color:var(--mu)}.grid5 input{width:100%;font:inherit;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.tp{display:none}body.teacher .tp{display:block}.doc table{border-collapse:collapse;font-size:13px;margin-top:6px}.doc td,.doc th{border:1px solid var(--acc);padding:3px 6px;text-align:left}.doc{display:none;margin-top:14px;background:var(--accbg);border-left:5px solid var(--acc);border-radius:8px;padding:10px 14px;font-size:15px}body.teacher .doc{display:block}
+@media (max-width:560px){.cols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd"><div><h1>⛽ Missione Petrolio</h1><small>Ricostruisci quello che hai scoperto, una slide alla volta.</small></div>
+<div id="tools" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" hidden><button class="mini" id="sw">👤 <span id="who"></span></button><span class="pill" id="sc">⭐ 0</span><button class="mini" id="cd">💾 Codice</button><button class="mini" id="tg">Modalità docente</button></div></div>
+<div id="ta" class="card pf" hidden></div>
+<div id="pf" class="card pf" hidden></div>
+<div id="home" hidden>
+<div class="card" id="sv" hidden><b>💾 Codice di salvataggio</b>
+<p style="margin:6px 0;font-size:15px">I progressi si salvano da soli su questo computer. Per continuare su un altro computer, copia questo codice e incollalo lì.</p>
+<textarea id="cdt" readonly style="font-size:12px;min-height:70px"></textarea>
+<div class="opts" style="margin-top:6px"><button class="b" id="cdc">📋 Copia</button></div>
+<p style="margin:12px 0 4px;font-size:15px"><b>Ho un codice da un altro computer:</b></p>
+<textarea id="cdi" placeholder="Incolla qui il codice"></textarea>
+<div class="opts" style="margin-top:6px"><button class="b" id="cdl">Carica</button></div><div class="fb" id="cdm" aria-live="polite"></div></div>
+<div class="board" id="bd"></div>
+<div class="card" id="qd"><h3>📓 Il mio quaderno</h3><p id="qe" style="color:var(--mu);margin:6px 0 0">Completa le tappe: qui compare il sapere che hai ricostruito.</p><div id="ql"></div><div class="opts" style="margin-top:8px"><button class="b" id="cq">📋 Copia il quaderno</button></div><textarea id="cqt" hidden readonly></textarea><div class="fb" id="cqm" aria-live="polite"></div></div>
+<div class="card" id="win" hidden></div>
+<div class="card tp" id="tp"></div>
+</div>
+<div id="pn" hidden></div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var MEM={},OKS=true;
+function lsg(k){try{var v=localStorage.getItem(k);return v===null?(MEM[k]===undefined?null:MEM[k]):v}catch(e){OKS=false;return MEM[k]===undefined?null:MEM[k]}}
+function lss(k,v){MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){OKS=false}}
+function lsd(k){delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}
+var SH=[["Amoco Cadiz","Portsall, Bretagna (Francia)","16/03/1978","Guasto al timone e incaglio sugli scogli","circa 223.000 t"],
+["Exxon Valdez","Prince William Sound, Alaska (USA)","24/03/1989","Incaglio sulla scogliera Bligh Reef","circa 37.000 t"],
+["Haven","Genova (Italia)","11/04/1991 (affondata il 14/04)","Esplosione e incendio","circa 144.000 t (in parte bruciate)"],
+["Erika","Golfo di Biscaglia, largo Bretagna (Francia)","12/12/1999","Cedimento dello scafo in tempesta: nave spezzata in due","circa 20.000 t"],
+["Jessica","San Cristóbal, Galápagos (Ecuador)","16/01/2001","Errore di rotta e incaglio su una scogliera","circa 600.000 litri (160.000–175.000 galloni USA)"],
+["Prestige","Largo della Galizia (Spagna)","13/11/2002 (affondata il 19/11)","Cedimento dello scafo durante una tempesta","circa 63.000 t"]];
+var BR=[[2013,108.56],[2014,98.97],[2015,52.32],[2016,43.64],[2017,54.13],[2018,71.34],[2019,64.3],[2020,41.96],[2021,70.86],[2022,100.93],[2023,82.49],[2024,80.52],[2025,69.14]];
+var S=[
+{t:"Da dove nasce?",e:"🌊",q:"Se il carbone deriva dalla decomposizione di antiche foreste, da che cosa deriva il petrolio? E in quanto tempo si forma?",
+steps:[{k:"mc",q:"Il petrolio deriva da…",o:["Antiche foreste, come il carbone","Plancton e alghe marine sepolti sul fondo del mare","Dinosauri","Rocce vulcaniche"],c:1,ex:"Il petrolio nasce soprattutto da organismi marini microscopici, non da foreste e nemmeno da dinosauri."},
+{k:"or",q:"Rimetti in ordine le fasi.",i:["Plancton e alghe muoiono e cadono sul fondo del mare","Fango e sabbia li coprono: restano senza ossigeno","Pressione e calore li trasformano in petrolio","Il petrolio sale nelle rocce porose e si ferma sotto una roccia impermeabile"],ex:"Il petrolio si accumula in «trappole»: non è un lago, ma roccia imbevuta di petrolio."},
+{k:"mc",q:"Quanto tempo ci vuole per formarlo?",o:["Pochi anni","Qualche secolo","Milioni di anni"],c:2,ex:"Servono milioni di anni: per questo il petrolio non è rinnovabile."}],
+note:"Il petrolio nasce da plancton e alghe marine sepolti per milioni di anni. Il carbone, invece, nasce da piante terrestri (antiche foreste).",
+doc:"Il kerogene generato da materia organica marina produce petrolio in un intervallo di circa 60–120 °C (a profondità di alcuni km); a temperature maggiori si forma soprattutto gas. Schema semplificato."},
+{t:"La torre",e:"🏭",q:"Come funziona la torre di frazionamento e quali prodotti si ottengono (gas, benzina, ecc.)?",
+steps:[{k:"or",q:"Dall’alto (più freddo) al basso (più caldo): ordina i prodotti.",i:["Gas","Benzina","Cherosene","Gasolio","Oli lubrificanti","Bitume"],ex:"I prodotti leggeri evaporano e salgono in alto; i pesanti restano in basso."},
+{k:"mt",q:"Abbina ogni prodotto al suo uso.",p:[["Gas","Bombole da campeggio"],["Benzina","Auto e motorini"],["Cherosene","Aerei a reazione"],["Gasolio","Camion e autobus"],["Bitume","Asfalto delle strade"]],ex:"Ogni livello della torre dà un carburante diverso."}],
+note:"Il greggio scaldato a circa 350 °C sale nella torre. Ogni prodotto condensa a una temperatura diversa: in alto i leggeri (gas, benzina), in basso i pesanti (gasolio, oli, bitume).",
+doc:"Distillazione frazionata. Intervalli indicativi, variano con il greggio. Gli oli lubrificanti si ottengono dal residuo con distillazione sottovuoto; il bitume è il residuo di fondo."},
+{t:"Prodotti secondari",e:"🧴",q:"Quali prodotti secondari si ottengono dal petrolio (plastica, medicinali, cosmetici…)?",
+steps:[{k:"mt",q:"Abbina l’oggetto al materiale.",p:[["Bottiglia d’acqua","Plastica"],["Burrocacao e vaselina","Cosmetici"],["Felpa di pile","Fibre sintetiche"],["Barattolo di smalto","Vernici"],["Polistirolo di una casa","Rivestimenti isolanti"],["Detersivo","Solventi e detersivi"]],ex:"Sono tutti derivati della petrolchimica."},
+{k:"mc",q:"Quale oggetto NON è fatto con derivati del petrolio?",o:["Una felpa di pile","Una maglietta di cotone","Una bottiglia di PET","L’asfalto"],c:1,ex:"Il cotone è una fibra naturale che viene da una pianta."},
+{k:"mc",q:"Molti medicinali partono da sostanze petrolchimiche. Vero o falso?",o:["Vero","Falso"],c:0,ex:"Molti principi attivi si sintetizzano partendo da sostanze di origine petrolchimica."}],
+note:"Dal petrolio si ottengono anche plastiche, fibre sintetiche, vernici, solventi e detersivi, materiali isolanti, cosmetici e materie prime per medicinali.",
+doc:"I derivati si ottengono in impianti petrolchimici (cracking di nafta e gas), non direttamente dalla torre. I concimi azotati partono soprattutto dal gas naturale."},
+{t:"Il barile",e:"🛢️",q:"Qual è la storia del barile? Perché all’inizio era di legno?",
+steps:[{k:"mc",q:"Nel 1859 si usarono barili di legno perché…",o:["Erano già disponibili, si rotolavano e reggevano gli urti","Il legno è più stagno del metallo","Il petrolio si conserva solo nel legno","Erano gli unici contenitori appena inventati"],c:0,ex:"I barili servivano già per whisky, pesce salato e farina, e c’erano bottai ovunque."},
+{k:"or",q:"Metti in ordine la storia.",i:["1859: Drake trova petrolio in Pennsylvania","1865: primo oleodotto e prime cisterne ferroviarie","1866: il barile è fissato a 42 galloni","1878: prima petroliera moderna (Zoroaster)"],ex:"Poco alla volta il petrolio ha smesso di viaggiare nei barili."},
+{k:"mc",q:"Quanti litri contiene un barile?",o:["42 litri","100 litri","159 litri","200 litri"],c:2,ex:"42 galloni USA × 3,785 litri ≈ 159 litri. Oggi «barile» è soprattutto un’unità di misura."}],
+note:"Nel 1859 il petrolio fu messo nei barili di legno perché erano già pronti, robusti e facili da spostare. Il barile è poi diventato l’unità di misura: 159 litri.",
+doc:"Date e 42 galloni (1866) sono ricostruzioni storiche diffuse: verificale prima di una verifica. L’origine di «bbl» è controversa."},
+{t:"Il prezzo",e:"📈",q:"Come è cambiato il prezzo del barile in questi anni? Qual è il minimo e il massimo?",
+steps:[{k:"pk",q:"Tocca l’anno con il prezzo medio PIÙ ALTO.",a:0,ex:"Nel 2013 la media del Brent è stata di circa 109 $ al barile."},
+{k:"pk",q:"Ora tocca l’anno con il prezzo medio PIÙ BASSO.",a:7,ex:"Nel 2020 la media è scesa a circa 42 $: la pandemia aveva fermato viaggi e industrie."},
+{k:"mt",q:"Abbina l’anno al motivo principale.",p:[["2015","Troppa offerta di petrolio: il prezzo crolla"],["2020","Pandemia: poca domanda"],["2022","Guerra in Ucraina: il prezzo risale sopra i 100 $"]],ex:"Il prezzo dipende da domanda e offerta."}],
+note:"Tra il 2013 e il 2025 la media annua del Brent è stata massima nel 2013 (circa 109 $) e minima nel 2020 (circa 42 $). Nel 2025 è stata di circa 69 $.",
+doc:"Dati: medie annuali del prezzo spot Brent (EIA/FRED), 2013–2025. I picchi giornalieri sono diversi dalle medie (nel 2020 i minimi furono molto più bassi). Il Brent è quotato sul mercato ICE, non a Milano: per la quotazione di oggi usa un sito finanziario italiano. Il WTI è texano. Le cause sono semplificate."},
+{t:"I produttori",e:"🌍",q:"Quali sono i paesi che producono più petrolio?",
+steps:[{k:"or",q:"Ordina i primi sei produttori del 2025 (dal maggiore).",i:["Stati Uniti","Russia","Arabia Saudita","Canada","Iraq","Cina"],ex:"In milioni di barili al giorno: 13,6 · 9,9 · 9,6 · 5,0 · 4,4 · 4,3 (EIA, greggio e condensati)."},
+{k:"mc",q:"Quale paese è il primo produttore dal 2018?",o:["Arabia Saudita","Russia","Stati Uniti","Cina"],c:2,ex:"Nel 2018 gli Stati Uniti hanno superato la Russia e da allora sono primi."},
+{k:"mc",q:"I grandi produttori sono tutti in Medio Oriente?",o:["Sì, tutti","No: ci sono anche America, Russia e Cina"],c:1,ex:"Nei primi dieci ci sono cinque paesi del Medio Oriente, ma anche Stati Uniti, Russia, Canada, Cina e Brasile."}],
+note:"Nel 2025 i primi produttori sono Stati Uniti, Russia e Arabia Saudita. La classifica cambia da un anno all’altro.",
+doc:"Dati 2025 EIA (greggio e condensati). Il lavoro originale degli studenti usava una classifica più vecchia (Arabia Saudita seconda). Primi dieci: Stati Uniti, Russia, Arabia Saudita, Canada, Iraq, Cina, Iran, Emirati Arabi Uniti, Brasile, Kuwait."},
+{t:"Le petroliere",e:"🚢",q:"Quali sono i più importanti incidenti di petroliere (Haven, Exxon Valdez, Amoco Cadiz, Prestige, Jessica…)? Costruisci la tabella.",
+steps:[{k:"or",q:"Prima di costruire la tabella, metti le navi in ordine cronologico.",i:["Amoco Cadiz (1978)","Exxon Valdez (1989)","Haven (1991)","Erika (1999)","Jessica (2001)","Prestige (2002)"],ex:"Sono incidenti avvenuti tra il 1978 e il 2002."},{k:"tb"}],
+note:"Hai costruito la tabella dei sei incidenti di petroliere: nome, luogo, data, causa principale e quantità di petrolio perso.",
+doc:"Tabella di riferimento (quantità in tonnellate secondo ITOPF; le fonti variano):<table><tr><th>Nave</th><th>Luogo</th><th>Data</th><th>Causa</th><th>Quantità</th></tr>"+SH.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table>Haven: gran parte del carico bruciò. Prestige: alcune fonti indicano fino a 77.000 t. Jessica: 160.000–175.000 galloni USA a seconda delle fonti, mentre le tonnellate non sono indicate. Verifica su ITOPF o Cedre prima di usarle in una verifica. Gli studenti inseriranno loro i video nell’ultima slide."}
+];
+/* PROFILI E SALVATAGGIO */
+var P=null,NM=null,G={cur:0,step:0,earn:0,replay:false,T:false};
+function blank(){return{pw:"",done:{},stars:0,prog:{},earn:{},chk:{},tab:[0,1,2,3,4,5].map(function(){return["","","","",""]})}}
+function clean(d){var b=blank();if(!d||typeof d!=="object")return b;if(typeof d.pw==="string"&&/^[0-9a-z]{0,20}$/.test(d.pw))b.pw=d.pw;
+["done","prog","earn"].forEach(function(k){if(d[k]&&typeof d[k]==="object")for(var i=0;i<7;i++){var v=+d[k][i];if(isFinite(v)&&v>0)b[k][i]=Math.min(99,Math.floor(v))}});
+if(d.chk&&typeof d.chk==="object")for(var r=0;r<6;r++)if(+d.chk[r]===1)b.chk[r]=1;
+var st=+d.stars;b.stars=isFinite(st)&&st>0?Math.min(999,Math.floor(st)):0;
+if(Array.isArray(d.tab))for(r=0;r<6;r++)if(Array.isArray(d.tab[r]))for(var c=0;c<5;c++)b.tab[r][c]=String(d.tab[r][c]||"").slice(0,200);return b}
+function plist(){try{var l=JSON.parse(lsg("mp1:list")||"[]");return Array.isArray(l)?l.filter(function(x){return typeof x==="string"}):[]}catch(e){return[]}}
+function pkey(n){return "mp1:p:"+n}
+function save(){if(NM)lss(pkey(NM),JSON.stringify(P))}
+function loadP(n){try{return clean(JSON.parse(lsg(pkey(n))))}catch(e){return blank()}}
+function hs(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function perr(t){var m=$("pm");if(m){m.className="fb no";m.textContent=t}}
+function enter(n,pw){n=(n||"").trim().slice(0,20);pw=pw||"";if(!n){perr("Scrivi il tuo nome.");return}
+var l=plist(),ex=l.indexOf(n)>=0,q=ex?loadP(n):blank(),h=hs("mp1|"+n+"|"+pw);
+if(ex&&q.pw){if(q.pw!==h){perr("Password sbagliata.");return}}else{if(pw.length<3){perr("Scegli una password di almeno 3 caratteri.");return}q.pw=h}
+if(!ex){l.push(n);lss("mp1:list",JSON.stringify(l))}NM=n;P=q;save();G.replay=false;home()}
+function showOnly(w){["pf","home","pn"].forEach(function(i){$(i).hidden=i!==w});$("tools").hidden=w==="pf"}
+function profScreen(){NM=null;P=null;if(G.T){G.T=false;document.body.classList.remove("teacher");$("tg").classList.remove("on");$("tg").textContent="Modalità docente"}showOnly("pf");var l=plist(),h="<h2>Chi sei?</h2><p>Scrivi il tuo nome e la tua password. Se è la prima volta, scegline una (almeno 3 caratteri) e ricordala!</p><input type='text' id='nm' maxlength='20' placeholder='Il tuo nome' aria-label='Il tuo nome'><input type='password' id='pw' maxlength='30' placeholder='La tua password' aria-label='La tua password'><button class='go' id='nb' style='margin:0 8px 8px 0'>Entra</button><button class='mini' id='fp'>Password dimenticata?</button><div class='fb' id='pm' aria-live='polite'></div>";
+if(l.length)h+="<p style='margin-top:10px'><b>Nomi su questo computer:</b></p><div class='opts' id='pl'></div>";
+h+="<p style='font-size:14px;color:var(--mu)'>Il lavoro resta salvato su questo computer.</p>";if(!OKS)h+="<p class='fb no'>Il salvataggio automatico non è disponibile qui.</p>";
+h+="<button class='mini' id='dc'>🔒 Area docente</button><div id='dt' style='margin-top:10px'></div>";
+$("pf").innerHTML=h;var go=function(){enter($("nm").value,$("pw").value)};$("nb").onclick=go;$("fp").onclick=function(){var n=$("nm").value.trim().slice(0,20);if(plist().indexOf(n)<0){perr("Scrivi il tuo nome, quello che hai già usato.");return}tAuth(function(){var q=loadP(n);q.pw="";lss(pkey(n),JSON.stringify(q));$("pw").value="";var m=$("pm");m.className="fb ok";m.textContent="Password azzerata. Scegli una nuova password (almeno 3 caratteri) e premi Entra.";$("pw").focus()},true)};$("pw").onkeydown=function(e){if(e.key==="Enter")go()};$("nm").onkeydown=function(e){if(e.key==="Enter")$("pw").focus()};
+l.forEach(function(n){var b=document.createElement("button");b.className="b";b.textContent="👤 "+n;b.onclick=function(){$("nm").value=n;$("pw").focus()};$("pl").appendChild(b)});
+$("dc").onclick=function(){tAuth(function(){var f=function(){tpl($("dt"),f)};f()})}}
+function code(){var o=JSON.stringify({v:1,n:NM,d:P});return btoa(unescape(encodeURIComponent(o)))}
+function importCode(t){try{var o=JSON.parse(decodeURIComponent(escape(atob(t.trim()))));if(!o||o.v!==1||typeof o.n!=="string")throw 0;var n=o.n.trim().slice(0,20)||"Alunno",l=plist(),b=n,k=2;while(l.indexOf(b)>=0)b=n+" "+(k++);l.push(b);lss("mp1:list",JSON.stringify(l));lss(pkey(b),JSON.stringify(clean(o.d)));return b}catch(e){return null}}
+function copyTxt(t,ta,msg){function fb(){ta.select();msg("Seleziona e copia il testo (Ctrl+C).")}try{navigator.clipboard.writeText(t).then(function(){msg("Copiato!")},fb)}catch(e){fb()}}
+/* MAPPA */
+function lock(i){return !G.T&&i>0&&!P.done[i-1]}
+function home(){showOnly("home");$("who").textContent=NM;var b=$("bd");b.innerHTML="";
+S.forEach(function(s,i){var t=document.createElement("button"),n=s.steps.length,pr=P.prog[i]||0,sub=P.done[i]?"completata":lock(i)?"da sbloccare":pr>0?"riprendi: passo "+(pr+1)+" di "+n:"tocca per iniziare";
+t.className="tile"+(P.done[i]?" done":"")+(lock(i)?" lock":"");t.innerHTML="<span class='n'>"+(P.done[i]?"✓":i+1)+"</span><span><b>"+s.e+" "+s.t+"</b><small>Slide "+(i+1)+" · "+sub+"</small></span>";t.onclick=function(){if(!lock(i))openS(i)};b.appendChild(t)});
+var d=Object.keys(P.done).length;$("sc").textContent="⭐ "+P.stars;$("qe").hidden=d>0;$("ql").innerHTML=S.map(function(s,i){return P.done[i]?"<div class='note'><b>"+s.e+" "+s.t+"</b><br>"+s.note+"</div>":""}).join("");
+$("cq").parentNode.hidden=d===0;$("win").hidden=d<S.length;if(d>=S.length)$("win").innerHTML="<h2>🏆 Missione compiuta!</h2><p>Hai ricostruito tutto il sapere sul petrolio e guadagnato <b>"+P.stars+" stelle</b>. Ora puoi inserire i video nell’ultima slide.</p>";
+tpl($("tp"),home)}
+function tAuth(ok,ns){var a=$("ta"),has=lsg("mp1:tpw");a.hidden=false;if(!has&&ns){a.innerHTML="<b>🔒 Area docente</b><p style='margin:6px 0'>La password docente non è ancora impostata su questo computer: chiedi all’insegnante.</p><button class='b' id='tpx'>Chiudi</button>";$("tpx").onclick=function(){a.hidden=true};return}a.innerHTML="<b>🔒 Area docente</b><p style='margin:6px 0'>"+(has?"Inserisci la password docente.":"Prima volta su questo computer: scegli una password docente (almeno 4 caratteri).")+"</p><input type='password' id='tpi' maxlength='30' aria-label='Password docente'><div class='opts'><button class='b' id='tpo'>OK</button><button class='b' id='tpx'>Annulla</button></div><div class='fb no' id='tpm'></div>";
+$("tpi").focus();var go=function(){var v=$("tpi").value;if(has){if(hs("mp1|T|"+v)!==has){$("tpm").textContent="Password sbagliata.";return}}else{if(v.length<4){$("tpm").textContent="Almeno 4 caratteri.";return}lss("mp1:tpw",hs("mp1|T|"+v))}a.hidden=true;ok()};
+$("tpo").onclick=go;$("tpi").onkeydown=function(e){if(e.key==="Enter")go()};$("tpx").onclick=function(){a.hidden=true}}
+function tpl(host,again){var l=plist();host.innerHTML="<b>Profili su questo computer</b>"+(l.length?"":"<p>Nessuno.</p>")+l.map(function(n,j){var q=loadP(n),d=Object.keys(q.done).length;return "<div style='display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap'><span style='flex:1;min-width:160px'><b data-n='"+j+"'></b> · "+d+"/"+S.length+" tappe · ⭐ "+q.stars+"<div class='bar2'><i style='width:"+d/S.length*100+"%'></i></div></span><button class='mini' data-r='"+j+"'>Azzera password</button><button class='mini' data-d='"+j+"'>Elimina</button></div>"}).join("");
+[].forEach.call(host.querySelectorAll("[data-n]"),function(x){x.textContent=l[+x.dataset.n]});
+[].forEach.call(host.querySelectorAll("[data-r],[data-d]"),function(x){x.onclick=function(){if(x.dataset.s!=="1"){x.dataset.s="1";x.textContent="Sicuro?";return}var rs=x.dataset.r!==undefined,j=+(rs?x.dataset.r:x.dataset.d),n=l[j];if(rs){var q=loadP(n);q.pw="";lss(pkey(n),JSON.stringify(q))}else{lsd(pkey(n));l.splice(j,1);lss("mp1:list",JSON.stringify(l))}if(NM&&plist().indexOf(NM)<0){profScreen();return}again()}})}
+function openS(i){G.cur=i;G.replay=false;G.step=P.done[i]?S[i].steps.length:(P.prog[i]||0);G.earn=P.earn[i]||0;showOnly("pn");window.scrollTo(0,0);stepUI()}
+function fin(){var s=S[G.cur],p=$("pn");p.innerHTML="<button class='mini' id='bk'>← Mappa</button><div class='card'><h2>"+s.e+" Tappa completata!</h2>"+(G.replay?"":"<div class='stars'>"+"⭐".repeat(Math.min(3*s.steps.length,P.earn[G.cur]||G.earn))+"</div>")+"<p><b>Hai ricostruito:</b></p><div class='note'>"+s.note+"</div><button class='go' id='bk2'>Torna alla mappa</button> <button class='mini' id='rp'>Rifai la tappa</button></div>";
+$("bk").onclick=home;$("bk2").onclick=home;$("rp").onclick=function(){G.replay=true;G.step=0;G.earn=0;stepUI()}}
+function stepUI(){var s=S[G.cur],p=$("pn");
+if(G.step>=s.steps.length){if(!G.replay&&!P.done[G.cur]){P.done[G.cur]=1;P.stars+=G.earn;P.earn[G.cur]=G.earn;save()}fin();return}
+p.innerHTML="<button class='mini' id='bk'>← Mappa (salvato)</button><div class='card'><div class='mission'><small>Slide "+(G.cur+1)+" · domanda di partenza</small><br>"+s.q+"</div><p style='color:var(--mu);margin:10px 0 0'>Passo "+(G.step+1)+" di "+s.steps.length+(G.replay?" · ripasso":"")+"</p><div id='st' style='margin-top:6px'></div></div><div class='doc'><b>Docente.</b> "+s.doc+"</div>";
+$("bk").onclick=home;var st=s.steps[G.step];E[st.k]($("st"),st,function(m){G.earn+=Math.max(0,3-m);if(!G.replay){P.prog[G.cur]=G.step+1;P.earn[G.cur]=G.earn;save()}
+if(st.ex){var e=document.createElement("div");e.className="ex";e.textContent=st.ex;$("st").appendChild(e)}var n=document.createElement("button");n.className="go";n.textContent="Continua →";n.onclick=function(){G.step++;stepUI()};$("st").appendChild(n)})}
+var E={
+mc:function(h,s,done){var m=0,fin=0;h.innerHTML="<p class='qq'>"+s.q+"</p><div class='opts'></div>";var o=h.lastChild;s.o.forEach(function(t,i){var b=document.createElement("button");b.className="b";b.textContent=t;b.onclick=function(){if(fin)return;if(i===s.c){fin=1;b.classList.add("good");[].forEach.call(o.children,function(x){x.disabled=true});done(m)}else{m++;b.classList.add("no");b.disabled=true}};o.appendChild(b)})},
+or:function(h,s,done){var m=0,k=0;h.innerHTML="<p class='qq'>"+s.q+"</p><ol class='o'></ol><div class='opts'></div>";var ol=h.children[1],po=h.children[2];shuf(s.i.map(function(t,i){return [t,i]})).forEach(function(p){var b=document.createElement("button");b.className="b";b.textContent=p[0];b.onclick=function(){if(p[1]===k){var l=document.createElement("li");l.textContent=p[0];ol.appendChild(l);b.remove();k++;if(k===s.i.length)done(m)}else{m++;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500)}};po.appendChild(b)})},
+mt:function(h,s,done){var m=0,k=0,sel=null,sb=null;h.innerHTML="<p class='qq'>"+s.q+" <small style='color:var(--mu)'>Tocca a sinistra, poi a destra.</small></p><div class='cols'><div></div><div></div></div>";var L=h.lastChild.children[0],R=h.lastChild.children[1];
+s.p.forEach(function(p,i){var b=document.createElement("button");b.className="b";b.textContent=p[0];b.onclick=function(){if(b.disabled)return;if(sb)sb.classList.remove("sel");sel=i;sb=b;b.classList.add("sel")};L.appendChild(b)});
+shuf(s.p.map(function(p,i){return [p[1],i]})).forEach(function(p){var b=document.createElement("button");b.className="b";b.textContent=p[0];b.onclick=function(){if(sel===null||b.disabled)return;if(p[1]===sel){b.disabled=true;b.classList.add("good");sb.classList.remove("sel");sb.classList.add("good");sb.disabled=true;sel=null;sb=null;k++;if(k===s.p.length)done(m)}else{m++;b.classList.add("no");setTimeout(function(){b.classList.remove("no")},500)}};R.appendChild(b)})},
+pk:function(h,s,done){var m=0,fin=0,mx=110;h.innerHTML="<p class='qq'>"+s.q+"</p><div class='bars'></div><small style='color:var(--mu)'>Prezzo medio annuo del Brent. Tocca una barra.</small>";var bs=h.children[1];BR.forEach(function(d,i){var b=document.createElement("button");b.className="bar";b.innerHTML="<span></span><i style='height:"+(d[1]/mx*85)+"%'></i><span>"+d[0]+"</span>";b.onclick=function(){if(fin||b.disabled)return;if(i===s.a){fin=1;[].forEach.call(bs.children,function(x,j){x.firstChild.textContent=Math.round(BR[j][1])});b.classList.add("good");done(m)}else{m++;b.classList.add("no");b.disabled=true}};bs.appendChild(b)})},
+tb:function(h,s,done){var COL=["Nome della petroliera","Luogo dell’incidente","Data","Causa principale dell’affondamento","Quantità di petrolio persa"],nm=function(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"")};
+h.innerHTML="<p class='qq'>Costruisci la tabella con quello che hai trovato nella tua ricerca. Si salva da sola: puoi continuare nella prossima lezione.</p><datalist id='dl'>"+SH.map(function(r){return "<option value='"+r[0]+"'>"}).join("")+"</datalist><div id='rw'></div><div class='opts' style='margin-top:10px'><button class='b' id='cp'>📋 Copia la tabella</button></div><textarea id='cpt' hidden readonly></textarea><div class='fb' id='tm' aria-live='polite'></div><div id='fz'></div>";
+function ready(){var ok=true;for(var r=0;r<6;r++){if(!P.chk[r])ok=false;P.tab[r].forEach(function(c){if(!c.trim())ok=false})}return ok}
+function upd(){var f=$("fz");if(ready()&&!f.firstChild){var b=document.createElement("button");b.className="go";b.textContent="Ho finito la tabella ✓";b.onclick=function(){b.remove();done(0)};f.appendChild(b)}else if(!ready()&&f.firstChild)f.innerHTML="";$("tm").className="fb";$("tm").textContent=ready()?"":"Compila tutte le righe e controllale una per una."}
+for(var r=0;r<6;r++)(function(r){var d=document.createElement("div");d.className="ship";var g="<b>Petroliera "+(r+1)+"</b><div class='grid5'>"+COL.map(function(c,j){return "<label>"+c+"<input data-c='"+j+"' "+(j===0?"list='dl' ":"")+"maxlength='200'></label>"}).join("")+"</div><button class='b' style='margin-top:8px'>🔎 Controlla la riga</button><div class='ex' hidden></div>";d.innerHTML=g;
+[].forEach.call(d.querySelectorAll("input"),function(x){x.value=P.tab[r][+x.dataset.c];x.oninput=function(){P.tab[r][+this.dataset.c]=this.value;save();upd()}});
+d.querySelector("button").onclick=function(){var q=nm(P.tab[r][0]),e=d.querySelector(".ex"),ref=null;SH.forEach(function(x){if(q.length>2&&nm(x[0]).indexOf(q)>=0)ref=x});e.hidden=false;
+if(!ref){e.textContent="Non riconosco questo nome: controlla come si scrive. Le navi sono Amoco Cadiz, Exxon Valdez, Haven, Erika, Jessica e Prestige.";return}
+e.innerHTML="<b>Scheda di "+esc(ref[0])+"</b><br>Luogo: "+esc(ref[1])+"<br>Data: "+esc(ref[2])+"<br>Causa: "+esc(ref[3])+"<br>Quantità: "+esc(ref[4])+"<br><small>Confronta con la tua riga: se serve, correggila.</small>";P.chk[r]=1;save();upd()};
+$("rw").appendChild(d)})(r);
+$("cp").onclick=function(){var t=[COL.join("\t")].concat(P.tab.map(function(x){return x.join("\t")})).join("\n");var ta=$("cpt");ta.hidden=false;ta.value=t;copyTxt(t,ta,function(m){$("tm").className="fb ok";$("tm").textContent=m})};
+upd()}};
+$("tg").onclick=function(){var b=this,on=function(){G.T=!G.T;document.body.classList.toggle("teacher",G.T);b.classList.toggle("on",G.T);b.textContent=G.T?"Modalità studenti":"Modalità docente";if(!$("home").hidden)home()};if(G.T)on();else tAuth(on)};
+$("cq").onclick=function(){var t=S.map(function(x,i){return P.done[i]?x.e+" "+x.t+"\n"+x.note:""}).filter(Boolean).join("\n\n"),ta=$("cqt");ta.hidden=false;ta.value=t;copyTxt(t,ta,function(m){$("cqm").className="fb ok";$("cqm").textContent=m})};
+$("sw").onclick=profScreen;
+$("cd").onclick=function(){var s=$("sv");s.hidden=!s.hidden;if(!s.hidden){$("cdt").value=code();$("cdm").textContent=""}};
+$("cdc").onclick=function(){$("cdt").value=code();copyTxt($("cdt").value,$("cdt"),function(m){$("cdm").className="fb ok";$("cdm").textContent=m})};
+$("cdl").onclick=function(){var n=importCode($("cdi").value),m=$("cdm");if(n){m.className="fb ok";m.textContent="Caricato come «"+n+"». Ora puoi sceglierlo da «Chi sei?».";$("cdi").value="";home()}else{m.className="fb no";m.textContent="Il codice non è valido: controlla di averlo copiato tutto."}};
+profScreen();
+</script>
+</body>
+</html>
